@@ -1,37 +1,31 @@
 # Proper scoring rules
 
-## Ordinal forecasts
+**Christopher D. Long**
 
-[Ordinalization and cumulative Bregman divergences](ordinalization/) covers ranked scores, symmetries and a complete-market obstruction for three or more outcomes. See the [proof audit and priority review](ordinalization/AUDIT.md) and [January 2021 posts](ordinalization/history/).
+A scoring rule is *strictly proper* if reporting your true probabilities uniquely minimizes your expected loss. This project asks how to preserve that incentive when outcomes are ordered, and which scores can arise from optimal bets at fixed odds.
 
-[All-subranges scoring](ordinalization/subranges/) characterizes strictness and stability in the continuum limit. [June 2019 discussion](ordinalization/history/june-2019/)
+## Why order matters
 
-## Optimal gambling
+Suppose a team loses. A forecast that put all its probability on a draw and one that predicted a win with certainty get the same Brier score. The ranked probability score counts how many thresholds each forecast missed. With unit weights, the draw costs **1** and the win costs **2**.
 
-Which probability scores can a gambler realize as utility of an optimal portfolio at fixed odds?
+What happens if we score every interval instead? On the unit interval, a surprising problem appears. A forecast at one endpoint can incur **zero loss** when the outcome is at the opposite endpoint.
 
-The [representation theorem](THEORY.md) gives an exact test for finite strictly proper rewards on an open finite simplex. It allows ties and discontinuous selections. A separate extension covers finite boundary rewards with compact wealth and continuous strictly increasing utility.
+![Point forecasts on the unit interval. Scoring intervals alone gives zero loss at both endpoints of the distance scale. Adding thresholds makes loss increase with distance.](ordinalization/subranges/distance.svg)
 
-| Exact score | What is identified on the feasible range |
+For point forecasts at distance $`d`$, integrating squared error over all pairs of interval endpoints gives $`d(1-d)`$. Adding the squared error at every threshold raises the loss to $`d(2-d)`$. [Derivation and conditions for strict propriety](ordinalization/subranges/THEORY.md)
+
+## Research notes
+
+| Topic | Main question |
 | --- | --- |
-| Three or more outcomes | Prices and utility up to positive affine changes of wealth |
-| Binary, unequal prices | The same, with reconstruction by iteration |
-| Binary, equal prices | Prices and a family of utilities described by odd transformations |
+| [Ordinal forecasts](ordinalization/) | How can we recognize a score built from binary thresholds? |
+| [All subranges](ordinalization/subranges/) | When does a continuum of interval probabilities distinguish every pair of distributions? |
+| [Optimal gambling](gambling/) | Can a score reveal the market prices and the gambler’s utility? |
 
-The minimum of the optimal expected reward identifies prices. For equal binary prices, symmetry of that expected reward is necessary and sufficient. The multinomial Brier score fails the fixed-budget test for three or more outcomes.
+The ordinal and gambling questions meet in an impossibility theorem. With three or more ordered outcomes, a single complete market with a fixed budget and common concave utility cannot reproduce a strictly proper threshold score, even after adding outcome-specific constants. [Proof and approximation bounds](ordinalization/THEORY.md#6-complete-market-impossibility-including-outcome-shifts)
 
-- [Main proofs and binary classification](THEORY.md)
-- [Differential recognition, information geometry, sequential gambling and divergence axioms](EXTENSIONS.md)
-- [Proof audit, counterexamples and limits](AUDIT.md)
-- [Reproducible checks](check.py) run with `python3 check.py` using the standard library.
-- [Optimal gambling](https://github.com/long-mathematics/optimal-gambling) covers sequential stake and stopping problems.
+## Reproduce the checks
 
-Research notes under review. Open directions include incomplete markets, stable inversion from noisy scores, and boundary scores with infinite penalties. No claim of publication priority.
+Run `python3 check.py` from the repository root. The checks use only the Python standard library. Each topic includes proofs and a separate discussion of assumptions, counterexamples and prior work. These are working research notes. Publication priority remains open.
 
-## Related work
-
-- [Jose, Nau and Winkler (2008), Scoring Rules, Generalized Entropy, and Utility Maximization](https://people.duke.edu/~rnau/scoring_rules_and_generalized_entropy.pdf)
-- [Chen and Pennock, A Utility Framework for Bounded-Loss Market Makers](https://arxiv.org/abs/1206.5252)
-- [Jiao et al., Information Measures: the Curious Case of the Binary Alphabet](https://arxiv.org/abs/1404.6810)
-
-[MIT license](LICENSE)
+[June 2019 discussion](ordinalization/history/june-2019/) · [January 2021 posts](ordinalization/history/) · [MIT license](LICENSE)

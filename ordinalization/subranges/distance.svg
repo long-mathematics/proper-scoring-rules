@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360" role="img" aria-labelledby="title desc">
+<title id="title">How point forecast error affects the score</title>
+<desc id="desc">Without threshold weight the loss peaks at distance one half and falls to zero at one. With threshold weight one, loss rises throughout to one.</desc>
+<rect width="800" height="360" rx="12" fill="#f7f9fc"/>
+<g font-family="DejaVu Sans, sans-serif" font-size="16" fill="#32465b">
+<text x="28" y="32" font-weight="bold">Loss</text>
+<g text-anchor="end">
+<path d="M78 288h664" stroke="#d5dee7"/><text x="64" y="294">0</text>
+<path d="M78 230h664" stroke="#d5dee7"/><text x="64" y="236">0.25</text>
+<path d="M78 172h664" stroke="#d5dee7"/><text x="64" y="178">0.5</text>
+<path d="M78 114h664" stroke="#d5dee7"/><text x="64" y="120">0.75</text>
+<path d="M78 56h664" stroke="#d5dee7"/><text x="64" y="62">1</text>
+</g>
+<g text-anchor="middle">
+<text x="78" y="316">0</text>
+<text x="244" y="316">0.25</text>
+<text x="410" y="316">0.5</text>
+<text x="576" y="316">0.75</text>
+<text x="742" y="316">1</text>
+<text x="410" y="344" font-weight="bold">Distance between forecast and outcome</text>
+</g>
+<path fill="none" stroke="#8697ac" d="M78 56V288H742"/>
+<g fill="none" stroke-width="4" stroke-linecap="round">
+<path stroke="#00726e" d="M78 288Q410 56 742 56"/>
+<path stroke="#ae481e" stroke-dasharray="10 7" d="M78 288Q410 172 742 288"/>
+</g>
+<g fill="#00726e">
+<circle cx="410" cy="114" r="5"/><circle cx="742" cy="56" r="5"/>
+<text x="100" y="84" font-size="18" font-weight="bold">Intervals + thresholds</text>
+<path d="M338 80L362 80L404 109" stroke="#00726e" stroke-width="1.5" fill="none"/>
+</g>
+<g fill="#ae481e">
+<circle cx="410" cy="230" r="5"/><circle cx="742" cy="288" r="5"/>
+<text x="438" y="200" font-size="18" font-weight="bold">Intervals alone</text>
+<path d="M433 196L410 196V221" stroke="#ae481e" stroke-width="1.5" fill="none"/>
+</g>
+</g>
+</svg>
