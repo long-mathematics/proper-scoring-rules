@@ -1,5 +1,7 @@
 # Ordinalization
 
+[All-subranges scoring and continuum limits](subranges/) · [June 2019 discussion](history/june-2019/)
+
 An ordered forecast can be scored by asking a binary question at every cut. For example, a three-category forecast gives two questions, whether the outcome is at most 1 and whether it is at most 2. Quadratic loss gives the ranked probability score. Expected excess log loss gives a sum of Bernoulli KL divergences.
 
 [Theory and proofs](THEORY.md) · [Proof audit and literature](AUDIT.md) · [January 2021 posts](history/README.md) · [Checks](check.py)

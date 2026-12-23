@@ -1,5 +1,7 @@
 # January 2021 posts
 
+Earlier material is in the [June 2019 archive](june-2019/).
+
 Christopher D. Long (@octonion). The linked images preserve the supplied Library copies byte for byte in WebP format. Dates and times are those displayed. The timezone and original post URLs are unavailable. Line wrapping is normalized. Only the author's visible posts are transcribed. The final URL is truncated in the capture. The records show what was written and do not establish first publication or independent discovery.
 
 ## [5 January 2021](8954.webp)

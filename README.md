@@ -4,6 +4,8 @@
 
 [Ordinalization and cumulative Bregman divergences](ordinalization/) covers ranked scores, symmetries and a complete-market obstruction for three or more outcomes. See the [proof audit and priority review](ordinalization/AUDIT.md) and [January 2021 posts](ordinalization/history/).
 
+[All-subranges scoring](ordinalization/subranges/) characterizes strictness and stability in the continuum limit. [June 2019 discussion](ordinalization/history/june-2019/)
+
 ## Optimal gambling
 
 Which probability scores can a gambler realize as utility of an optimal portfolio at fixed odds?
