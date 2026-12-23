@@ -1,0 +1,3 @@
+include proper_scoring_rules/*.md
+include examples/forecast.py
+include tests/test_*.py

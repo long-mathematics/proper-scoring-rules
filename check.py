@@ -1,4 +1,4 @@
-"""Run all research checks from any directory with the standard library."""
+"""Run all research and library checks from any directory with the standard library."""
 from pathlib import Path
 import subprocess
 import sys
@@ -10,3 +10,7 @@ if __name__ == "__main__":
     for folder in ("gambling", "ordinalization", "ordinalization/subranges"):
         print(f"\n{folder}", flush=True)
         subprocess.run([sys.executable, str(root / folder / "check.py")], check=True)
+
+    print("\nPython library", flush=True)
+    subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests"],
+                   cwd=root, check=True)

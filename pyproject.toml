@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "proper-scoring-rules"
+version = "0.1.0"
+description = "Ordinal scoring rules, cumulative divergences and calibration for ordered forecasts"
+requires-python = ">=3.10"
+readme = "proper_scoring_rules/README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Christopher D. Long"}]
+keywords = ["ordinal", "probability", "forecasting", "calibration", "scoring-rules"]
+
+[project.urls]
+Repository = "https://github.com/long-mathematics/proper-scoring-rules"
+
+[tool.setuptools]
+packages = ["proper_scoring_rules"]

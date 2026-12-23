@@ -4,7 +4,7 @@
 
 How should we compare probability forecasts? Can a score reveal the preferences of a gambler? And when we move from a few ordered categories to a continuous scale, can we lose the incentive to report probabilities honestly?
 
-[Research map](#research-map) · [Open questions](#open-questions) · [Reproduce the results](#reproduce-the-results)
+[Ordinalization in Python](#ordinalization-in-python) · [Research map](#research-map) · [Open questions](#open-questions) · [Reproduce the results](#reproduce-the-results)
 
 ## The team lost. Which forecast was better?
 
@@ -40,6 +40,29 @@ Suppose the true probabilities are 60% loss, 20% draw and 20% win. **Regret** is
 </details>
 
 **Should a near miss get credit?** [Constantinou and Fenton](https://doi.org/10.1515/1559-0410.1418) argue for respecting the ordering of football results. [Wheatcroft](https://arxiv.org/abs/1908.08980) challenges that criterion and finds that log loss performs better in two simulations. A useful starting point is to decide which events matter to the forecast user before comparing models.
+
+## Ordinalization in Python
+
+Imagine forecasting river levels from *very low* to *very high*. Two forecasts can give the same probability to *medium* while disagreeing sharply about the risk of flooding. If the river ends up at *medium*, ordinary log loss gives the forecasts the same score. How can we reward a good estimate of the upper tail?
+
+**Ordinalization** turns one forecast into a series of yes-or-no questions. At each boundary, add up the probabilities on the lower side and score whether the observation fell on that side. Asking the complementary questions gives the descending version. For symmetric binary losses the two give the same answer.
+
+![River levels from very low to very high have probabilities 10%, 25%, 35%, 20% and 10%. With medium observed, the cumulative forecasts 10%, 35%, 70% and 90% face answers no, no, yes and yes.](ordinalization/thresholds.svg)
+
+With binary Brier loss, the four errors contribute **0.0100 + 0.1225 + 0.0900 + 0.0100 = 0.2325**. That sum is the ranked probability score. Switch to binary log loss to get ranked log loss. Its expected excess over truthful reporting is the sum of the binary KL divergences at the cuts.
+
+```python
+from proper_scoring_rules import brier, log_loss, ordinalize
+
+levels = [0.10, 0.25, 0.35, 0.20, 0.10]
+medium = 2  # Python categories start at zero
+print(round(ordinalize(brier)(levels, medium), 4))     # 0.2325
+print(round(ordinalize(log_loss)(levels, medium), 4))  # 0.9982
+```
+
+Why keep every cut? The cumulative probabilities recover the original distribution by successive differences. Give every cut positive weight and any strictly proper binary loss rewards honest reporting of the whole distribution. Scoring only the flood warning leaves other distinctions invisible.
+
+[Python guide](proper_scoring_rules/) · [Runnable examples](examples/forecast.py) · [Proofs](ordinalization/THEORY.md) · [Implementation audit](proper_scoring_rules/AUDIT.md)
 
 ## Research map
 
@@ -77,7 +100,7 @@ Imagine splitting a fixed bankroll among bets on a loss, a draw and a win. Can t
 
 ## Reproduce the results
 
-Run `python3 check.py` at the repository root. The checks use only the Python standard library and include the worked match example. The research notes include proofs, counterexamples and literature comparisons. Priority remains open for some results.
+From the repository root, run `python3 -m examples.forecast` for the worked examples or `python3 check.py` for the research and library tests. Both use Python 3.10+ and the standard library. To use the package in another project, run `python3 -m pip install .` in a virtual environment. The research notes include proofs, counterexamples and literature comparisons. Priority remains open for some results.
 
 **Proof reviews** · [Gambling](gambling/AUDIT.md) · [Ordinal scores](ordinalization/AUDIT.md) · [Subranges](ordinalization/subranges/AUDIT.md)
 
