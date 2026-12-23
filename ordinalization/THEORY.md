@@ -63,7 +63,7 @@ With unit weights, $`\phi(t)=t^2`$ gives RPS after adding outcome constants. Its
 d_+(a,b)=a\log(a/b)-a+b.
 ```
 
-Adding its complement cancels the linear corrections and gives Bernoulli KL. The paired generator is $`t\log t+(1-t)\log(1-t)`$. The score is ranked log loss up to constants. Adding the transpose of the paired regret gives cumulative Jeffreys divergence, with summands $`(a-b)(\operatorname{logit}a-\operatorname{logit}b)`$. By Section 2 this last divergence is not a score regret. Complement pairing and argument exchange have different consequences.
+Adding its complement cancels the linear corrections and gives Bernoulli KL. The paired generator is $`t\log t+(1-t)\log(1-t)`$. The score is ranked log loss up to constants. Adding the transpose of the paired regret gives cumulative Jeffreys divergence, with summands $`(a-b)(\mathrm{logit}\,a-\mathrm{logit}\,b)`$. By Section 2 this last divergence is not a score regret. Complement pairing and argument exchange have different consequences.
 
 **Intersection with cumulative f-divergences.** Suppose each kernel also has the form $`b f_k(a/b)+(1-b) f_k((1-a)/(1-b))`$ with convex finite $`f_k`$ on positive arguments and $`f_k(1)=0`$. For twice continuously differentiable generators and twice continuously differentiable $`f_k`$, the only possibilities are positive multiples of Bernoulli KL cut by cut, a smooth instance of the intersection theorem of Jiao et al. This follows directly by differentiating twice in $`a`$ at $`a=b`$, giving $`\phi_k''(b)=f_k''(1)/[b(1-b)]`$. Integrate twice. The converse uses $`f(t)=t\log t`$. This statement concerns cutwise divergences, not ordinary categorical f-divergences.
 
@@ -74,7 +74,7 @@ Suppose each finite ordered grid $`x_1<\cdots<x_n`$ in the real line has a separ
 **Theorem 2.** Exactly the coherent families have gap kernels $`B_{s,t}`$ depending only on the adjacent locations and satisfying
 
 ```math
-B_{s,t}=B_{s,r}+B_{r,t}\qquad(s<r<t),
+B_{s,t}=B_{s,r}+B_{r,t}\qquad(s\lt r\lt t),
 ```
 
 provided grids with different outer endpoints are also compatible under adjoining empty extreme categories with zero contribution at the new common cut. If the family is translation invariant, necessarily $`B_{s,t}=(t-s)B_{0,1}`$, without any location smoothness.
@@ -120,7 +120,7 @@ Fix any $`0<q_1<r_1/(r_1+r_2)`$. By varying $`q_2`$ on opposite sides of $`q_1r_
 For fixed prices let $`\rho=r_1/(r_1+r_2)`$. If a single-budget optimal reward approximates the target reward $`-L`$ plus any outcome constants with uniform error at most $`\epsilon`$ per coordinate over interior reports, then
 
 ```math
-4\epsilon\ \ge\ \sup_{0<a<b<\rho}[g(b)-g(a)].
+4\epsilon\ \ge\ \sup_{0\lt a\lt b\lt \rho}[g(b)-g(a)].
 ```
 
 Indeed each reversal pair traps the shifted target contrast between $`-2\epsilon`$ and $`2\epsilon`$. Subtract at two first-cut levels. For unit RPS this gives $`\epsilon\ge\rho/2`$. For ranked log loss the right side diverges for every positive price vector. No bounded uniform error is possible even if the approximating market chooses its own prices and the offsets are free. These statements fix the scale of the target.

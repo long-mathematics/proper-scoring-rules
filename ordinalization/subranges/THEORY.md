@@ -43,14 +43,14 @@ Choose such a level low enough that the superlevel set contains an interval. The
 For $`K`$ categories take cuts $`0,\ldots,K`$ and write $`h_0=h_K=0`$, $`h_i=\sum_{j\le i}(p_j-q_j)`$. All contiguous nonempty blocks correspond to pairs $`i<j`$. Brier regret is
 
 ```math
-\sum_{0\le i<j\le K}(h_j-h_i)^2
+\sum_{0\le i\lt j\le K}(h_j-h_i)^2
 =(K+1)\sum_i h_i^2-(\sum_i h_i)^2.
 ```
 
 Expand the squares. Use normalization $`K^{-2}`$ throughout. Averaging over blocks instead multiplies the limit by two. Place interior cuts at $`i/K`$, binning both laws with ties to the left. For each fixed pair of laws the interior sum converges by Riemann integration to
 
 ```math
-D_0=\int_{0<s<t<1}(h(t)-h(s))^2\,ds\,dt
+D_0=\int_{0\lt s\lt t\lt 1}(h(t)-h(s))^2\,ds\,dt
 =\int_0^1 h^2-(\int_0^1 h)^2.
 ```
 
