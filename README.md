@@ -1,5 +1,11 @@
 # Proper scoring rules
 
+## Ordinal forecasts
+
+[Ordinalization and cumulative Bregman divergences](ordinalization/) covers ranked scores, symmetries and a complete-market obstruction for three or more outcomes. See the [proof audit and priority review](ordinalization/AUDIT.md) and [January 2021 posts](ordinalization/history/).
+
+## Optimal gambling
+
 Which probability scores can a gambler realize as utility of an optimal portfolio at fixed odds?
 
 The [representation theorem](THEORY.md) gives an exact test for finite strictly proper rewards on an open finite simplex. It allows ties and discontinuous selections. A separate extension covers finite boundary rewards with compact wealth and continuous strictly increasing utility.
