@@ -2,30 +2,83 @@
 
 **Christopher D. Long**
 
-A scoring rule is *strictly proper* if reporting your true probabilities uniquely minimizes your expected loss. This project asks how to preserve that incentive when outcomes are ordered, and which scores can arise from optimal bets at fixed odds.
+How should we compare probability forecasts? Can a score reveal the preferences of a gambler? And when we move from a few ordered categories to a continuous scale, can we lose the incentive to report probabilities honestly?
 
-## Why order matters
+[Research map](#research-map) · [Open questions](#open-questions) · [Reproduce the results](#reproduce-the-results)
 
-Suppose a team loses. A forecast that put all its probability on a draw and one that predicted a win with certainty get the same Brier score. The ranked probability score counts how many thresholds each forecast missed. With unit weights, the draw costs **1** and the win costs **2**.
+## The team lost. Which forecast was better?
 
-What happens if we score every interval instead? On the unit interval, a surprising problem appears. A forecast at one endpoint can incur **zero loss** when the outcome is at the opposite endpoint.
+Forecast A gave the loss a higher probability. Forecast B was much more confident the team would fail to win.
 
-![Point forecasts on the unit interval. Scoring intervals alone gives zero loss at both endpoints of the distance scale. Adding thresholds makes loss increase with distance.](ordinalization/subranges/distance.svg)
+![Forecast A assigns 40% to a loss, 10% to a draw and 50% to a win. Forecast B assigns 30%, 60% and 10%. The probability of a loss or draw is 50% for A and 90% for B.](ordinalization/match.svg)
 
-For point forecasts at distance $`d`$, integrating squared error over all pairs of interval endpoints gives $`d(1-d)`$. Adding the squared error at every threshold raises the loss to $`d(2-d)`$. [Derivation and conditions for strict propriety](ordinalization/subranges/THEORY.md)
+| Scoring rule | What it measures | A | B |
+| --- | --- | ---: | ---: |
+| Log loss | Surprise at the result | **0.916** | 1.204 |
+| Brier score | Squared errors across the three outcomes | **0.62** | 0.86 |
+| Ranked probability score (RPS) | Squared errors at the two thresholds | 0.61 | **0.50** |
+| Ranked log loss | Surprise at the two threshold answers | 1.609 | **1.309** |
 
-## Research notes
+Lower is better within each row. The ranked rules ask *Did the team lose?* and *Did it lose or draw?* Both answers were yes. B’s advantage on the second question outweighs A’s advantage on the first.
 
-| Topic | Main question |
+All four rules are **strictly proper**. Reporting the true probabilities uniquely minimizes expected loss. That still leaves room for disagreement about which of two imperfect forecasts is better, even over many matches.
+
+<details>
+<summary>Check the arithmetic and see why the disagreement persists</summary>
+
+We use natural logarithms and sum the components without dividing by the number of categories or thresholds.
+
+| Loss | A | B |
+| --- | --- | --- |
+| Log | −ln(0.4) | −ln(0.3) |
+| Brier | 0.6² + 0.1² + 0.5² | 0.7² + 0.6² + 0.1² |
+| RPS | 0.6² + 0.5² | 0.7² + 0.1² |
+| Ranked log | −ln(0.4 × 0.5) | −ln(0.3 × 0.9) |
+
+Suppose the true probabilities are 60% loss, 20% draw and 20% win. **Regret** is the extra expected loss from using a forecast instead of the truth. The Brier regrets are **0.14 for A** and 0.26 for B. The RPS regrets are 0.13 for A and **0.10 for B**. Even if we knew the true distribution, the choice of score would still matter.
+
+</details>
+
+**Should a near miss get credit?** [Constantinou and Fenton](https://doi.org/10.1515/1559-0410.1418) argue for respecting the ordering of football results. [Wheatcroft](https://arxiv.org/abs/1908.08980) challenges that criterion and finds that log loss performs better in two simulations. A useful starting point is to decide which events matter to the forecast user before comparing models.
+
+## Research map
+
+| Line of research | What we compare or establish |
 | --- | --- |
-| [Ordinal forecasts](ordinalization/) | How can we recognize a score built from binary thresholds? |
-| [All subranges](ordinalization/subranges/) | When does a continuum of interval probabilities distinguish every pair of distributions? |
-| [Optimal gambling](gambling/) | Can a score reveal the market prices and the gambler’s utility? |
+| [Ordinal forecasts](ordinalization/) | How do we recognize a threshold score? Compare its losses for neighboring outcomes. |
+| [Symmetry and divergence](ordinalization/THEORY.md#2-which-symmetries-survive) | Why can we pair the two tails of a distribution, yet usually lose the scoring interpretation when we average both directions of a divergence? |
+| [Calibration and goodness of fit](ordinalization/THEORY.md#5-continuous-distributions-and-goodness-of-fit) | When does an empirical scoring discrepancy have the same sampling distribution under different null models? |
+| [Intervals and stability](ordinalization/subranges/) | If strict propriety fails on a continuum, two finite samples can always demonstrate the failure for interval scores. |
+| [Gambling and utility](gambling/) | Recover market prices and determine when an exact score identifies the utility function, even with tied optimal bets. |
+| [Information geometry](gambling/EXTENSIONS.md#risk-tolerance-and-the-local-metric) | How risk tolerance controls the local cost of a forecasting error, with the Fisher metric as the logarithmic case. |
+| [Sequential decisions](gambling/EXTENSIONS.md#sequential-trading) | Why repeated trading can reproduce a single fixed budget, and how charging separately for capital changes the attainable scores. |
 
-The ordinal and gambling questions meet in an impossibility theorem. With three or more ordered outcomes, a single complete market with a fixed budget and common concave utility cannot reproduce a strictly proper threshold score, even after adding outcome-specific constants. [Proof and approximation bounds](ordinalization/THEORY.md#6-complete-market-impossibility-including-outcome-shifts)
+## What can go wrong when we score more events?
 
-## Reproduce the checks
+On a finite scale, scoring every contiguous block distinguishes every pair of forecasts. On the unit interval, almost every interval chosen by two uniform endpoints misses both 0 and 1. A forecast concentrated at 0 can therefore get **zero loss when the outcome is 1**.
 
-Run `python3 check.py` from the repository root. The checks use only the Python standard library. Each topic includes proofs and a separate discussion of assumptions, counterexamples and prior work. These are working research notes. Publication priority remains open.
+![For point forecasts, the interval-only loss peaks halfway across the scale and falls back to zero. Adding threshold scores makes the loss rise all the way to distance one.](ordinalization/subranges/distance.svg)
 
-[June 2019 discussion](ordinalization/history/june-2019/) · [January 2021 posts](ordinalization/history/) · [MIT license](LICENSE)
+For point forecasts at distance $`d`$, integrating squared error over the triangle of interval endpoints gives $`d(1-d)`$. Adding the squared error at every threshold raises the loss to $`d(2-d)`$. Even one extra threshold of positive weight restores strict propriety, but very different distributions can still score almost identically. [Why identification and stability differ](ordinalization/subranges/THEORY.md#4-uniform-survival-along-a-sequence)
+
+## Can you reproduce a score by betting?
+
+Imagine splitting a fixed bankroll among bets on a loss, a draw and a win. Can the utility of your optimal payout reproduce a ranked score?
+
+**A single fixed budget rules this out** in a complete market with a common increasing concave utility. Hold the probability of losing fixed and move probability between a draw and a win. For a threshold score, the reward difference between losing and drawing stays fixed. At fixed odds, either event can offer better value as the draw probability changes. An optimal allocation must respect that ordering. This conflict rules out an exact match across all forecasts.
+
+[The proof](ordinalization/THEORY.md#6-complete-market-impossibility-including-outcome-shifts) also explains why separately funded binary bets can reproduce RPS and ranked log loss.
+
+## Open questions
+
+- How closely can a single market approximate RPS? Are the [lower bounds](ordinalization/THEORY.md#quantitative-corollary) sharp?
+- How reliably can we recover utility from noisy observations of a score?
+- With a fixed sampling budget, which intervals best distinguish forecasts that differ by a given Wasserstein distance?
+
+## Reproduce the results
+
+Run `python3 check.py` at the repository root. The checks use only the Python standard library and include the worked match example. The research notes include proofs, counterexamples and literature comparisons. Priority remains open for some results.
+
+**Proof reviews** · [Gambling](gambling/AUDIT.md) · [Ordinal scores](ordinalization/AUDIT.md) · [Subranges](ordinalization/subranges/AUDIT.md)
+
+**Project history** · [June 2019 discussion](ordinalization/history/june-2019/) · [January 2021 posts](ordinalization/history/) · [MIT license](LICENSE)

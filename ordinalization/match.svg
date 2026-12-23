@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="228" viewBox="0 0 800 228" role="img" aria-labelledby="title desc">
+<title id="title">Two forecasts for the same match</title>
+<desc id="desc">A assigns 40 percent to a loss, 10 to a draw and 50 to a win. B assigns 30, 60 and 10 percent respectively. The combined probability of losing or drawing is 50 percent for A and 90 percent for B.</desc>
+<rect width="800" height="228" rx="12" fill="#f7f9fc"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#233953">
+<g font-weight="bold" font-size="18">
+<rect x="80" y="20" width="18" height="18" rx="3" fill="#294969"/><text x="106" y="36">Loss</text>
+<rect x="217" y="20" width="18" height="18" rx="3" fill="#f1c478"/><text x="243" y="36">Draw</text>
+<rect x="354" y="20" width="18" height="18" rx="3" fill="#00756c"/><text x="380" y="36">Win</text>
+</g>
+<text x="705" y="36" font-size="18" text-anchor="middle">Loss or draw</text>
+<g transform="translate(0 60)" font-size="22" font-weight="bold" text-anchor="middle">
+<text x="42" y="37">A</text>
+<rect x="80" width="216" height="58" fill="#294969"/><text x="188" y="36" font-size="19" fill="#fff">40%</text>
+<rect x="296" width="54" height="58" fill="#f1c478"/><text x="323" y="36" font-size="19" fill="#25394d">10%</text>
+<rect x="350" width="270" height="58" fill="#00756c"/><text x="485" y="36" font-size="19" fill="#fff">50%</text>
+<text x="705" y="37">50%</text>
+</g>
+<g transform="translate(0 140)" font-size="22" font-weight="bold" text-anchor="middle">
+<text x="42" y="37">B</text>
+<rect x="80" width="162" height="58" fill="#294969"/><text x="161" y="36" font-size="19" fill="#fff">30%</text>
+<rect x="242" width="324" height="58" fill="#f1c478"/><text x="404" y="36" font-size="19" fill="#25394d">60%</text>
+<rect x="566" width="54" height="58" fill="#00756c"/><text x="593" y="36" font-size="19" fill="#fff">10%</text>
+<text x="705" y="37">90%</text>
+</g>
+</g>
+</svg>

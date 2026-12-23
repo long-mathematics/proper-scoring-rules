@@ -86,3 +86,28 @@ for t,r in product(grid,grid):
     assert a/(a/(2*r))>r>a/(2*a/r)
 assert 2*(1-R(1,100))-2*R(1,100)==R(49,25)
 print(len(reports)**2,"report pairs passed, including kinks, plus exchange, binomial and price checks")
+
+# Worked football example in the top-level README. Loss, draw, win.
+def match_losses(p, y):
+    cumulative = (p[0], p[0] + p[1])
+    brier = sum((q - int(y == j))**2 for j, q in enumerate(p))
+    rps = sum((q - int(y <= j))**2 for j, q in enumerate(cumulative))
+    ranked_log = -sum(log(q if y <= j else 1-q) for j, q in enumerate(cumulative))
+    return -log(p[y]), brier, rps, ranked_log
+
+def match_check():
+    a, b, truth = [tuple(R(x, 10) for x in row)
+                   for row in ((4,1,5), (3,6,1), (6,2,2))]
+    for report, realised, regrets in (
+        (a, (0.916, 62, 61, 1.609), (14, 13)),
+        (b, (1.204, 86, 50, 1.309), (26, 10)),
+    ):
+        ll, bs, rps, rll = match_losses(report, 0)
+        assert (round(ll, 3), 100*bs, 100*rps, round(rll, 3)) == realised
+        for index, expected in enumerate(regrets, start=1):
+            excess = [match_losses(report, y)[index] - match_losses(truth, y)[index]
+                      for y in range(3)]
+            assert dot(truth, excess) == R(expected, 100)
+
+match_check()
+print("README match losses and expected regrets passed")
